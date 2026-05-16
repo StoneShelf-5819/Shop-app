@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courier Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+
+<body class="courier-page">
+
+<div class="container">
+
+<h1>🚚 Courier Dashboard</h1>
+<h3>Delivery Management</h3>
+
+{% for order in orders %}
+
+<div class="product-card">
+
+    <h2>📦 {{ order[1] }}</h2>
+
+    <p>💰 Price: {{ order[2] }}</p>
+
+    <p>📍 Location: {{ order[4] }}</p>
+
+    <p>Status: {{ order[3] }}</p>
+
+    <div style="margin-top:10px;
+    background:#eee;
+    padding:10px;
+    border-radius:10px;">
+        🗺️ Map: Simulated Delivery Route
+    </div>
+
+    <a href="/deliver/{{order[0]}}">
+        <button>Pick Up</button>
+    </a>
+
+    <a href="/delivered/{{order[0]}}">
+        <button>Delivered</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+<div class="nav">
+
+    <a href="/courier_orders">Deliveries</a>
+    <a href="/logout">Logout</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Courier Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Courier Dashboard</h1>
+
+{% for order in orders %}
+
+<div class="product-card">
+
+<h2>{{order[1]}}</h2>
+
+<p>{{order[2]}}</p>
+
+<p>Status: {{order[3]}}</p>
+
+{% if order[3] != 'Delivered' %}
+
+    <a href="/deliver/{{order[0]}}">
+        <button>🚚 Pick Up</button>
+    </a>
+
+    <a href="/delivered/{{order[0]}}">
+        <button>✅ Delivered</button>
+    </a>
+
+{% else %}
+
+    <p style="color:green; font-weight:bold;">
+        ✔ Delivered (Completed)
+    </p>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<a href="/courier">
+    <button>Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

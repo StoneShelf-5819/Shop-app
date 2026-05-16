@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Checkout</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💳 Payment</h1>
+
+<select id="paymentMethod" onchange="showFields()">
+
+<option>Select Method</option>
+
+<option>Mobile Money</option>
+
+<option>Bank Card</option>
+
+<option>Cash on Delivery</option>
+
+</select>
+
+
+<div id="paymentFields"></div>
+
+<form action="/place_order" method="POST">
+
+    <input type="text" name="buyer_name" placeholder="Your Name" required>
+
+    <input type="text" name="location" placeholder="Location" required>
+
+    <button type="submit">Pay Now</button>
+
+</form>
+
+<script>
+
+function showFields(){
+
+let method=
+document.getElementById(
+"paymentMethod"
+).value
+
+let area=
+document.getElementById(
+"paymentFields"
+)
+
+if(method=="Mobile Money"){
+
+area.innerHTML=`
+
+<input
+placeholder="Enter phone number">
+
+`
+}
+
+else if(method=="Bank Card"){
+
+area.innerHTML=`
+
+<input
+placeholder="Card Number">
+
+<input
+placeholder="MM/YY">
+
+<input
+placeholder="CVV">
+
+`
+}
+
+else if(
+method=="Cash on Delivery"
+){
+
+area.innerHTML=`
+
+<p>
+Payment on arrival
+</p>
+
+`
+}
+
+}
+
+</script>
+
+<a href="/courier_orders">
+    <button>Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

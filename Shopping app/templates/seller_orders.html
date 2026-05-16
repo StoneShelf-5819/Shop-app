@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Seller Orders</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Incoming Orders</h1>
+
+{% for order in orders %}
+
+<div class="product-card">
+
+<h2>{{order[1]}}</h2>
+
+<p>{{order[2]}}</p>
+
+<p>{{order[3]}}</p>
+
+<a href="/confirm_order/{{order[0]}}">
+
+<button>
+Confirm Order
+</button>
+
+</a>
+
+</div>
+
+{% endfor %}
+
+<a href="/seller">
+    <button>Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

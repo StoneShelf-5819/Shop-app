@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seller Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+
+<body class="seller-page">
+
+<div class="container">
+
+<h1>🛒 Daily Needs</h1>
+
+<h3>Seller Dashboard</h3>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Product name"
+required>
+
+<input
+type="text"
+name="price"
+placeholder="Price"
+required>
+
+<button type="submit">
+Add Product
+</button>
+
+</form>
+
+<a href="/seller_orders">
+<button>View Orders</button>
+</a>
+
+<a href="/logout">
+<button>Logout</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

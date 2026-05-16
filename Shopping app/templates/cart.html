@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Cart</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body class="cart-page">
+
+<div class="container">
+
+<h1>🛒 My Cart</h1>
+
+{% if cart %}
+
+    {% for item in cart %}
+
+    <div class="product-card">
+
+        <h2>{{ item.name }}</h2>
+
+        <p>Price: K{{ item.price }}</p>
+
+        <a href="/remove_cart/{{loop.index0}}">
+            <button>❌ Remove</button>
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p style="text-align:center; margin-top:30px;">
+Your cart is empty 🛒
+</p>
+
+{% endif %}
+
+
+<a href="/clear_cart">
+<button>🗑️ Clear Cart</button>
+</a>
+
+<a href="/checkout">
+<button>📦 Place Order</button>
+</a>
+
+<a href="/buyer">
+<button>🛍️ Continue Shopping</button>
+</a>
+
+<a href="/logout">
+<button>🚪 Logout</button>
+</a>
+
+</div>
+
+</body>
+</html>

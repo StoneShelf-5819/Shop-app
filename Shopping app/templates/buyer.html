@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buyer Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body class="buyer-page">
+
+<div class="container">
+
+<h1>🛒 Daily Needs</h1>
+
+<h3>Buyer Dashboard</h3>
+
+{% for product in products %}
+
+<div class="product-card">
+
+<h2>📦 {{ product[0] }}</h2>
+
+<p>Price: K{{ product[1] }}</p>
+
+<p>Available now</p>
+
+<a href="/add_to_cart/{{ product[0] }}/{{ product[1] }}">
+
+<button>Add to Cart</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+<a href="/logout">
+<button>Logout</button>
+</a>
+
+<div class="nav">
+
+<a href="/cart">Cart</a>
+<a href="/orders">Orders</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
